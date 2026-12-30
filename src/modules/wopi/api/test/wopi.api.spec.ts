@@ -97,7 +97,7 @@ describe('Wopi Controller (API)', () => {
 				const token = accessTokenResponseTestFactory().build();
 				const collaboraUrl = 'http://collabora.url';
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				collaboraService.discoverUrl.mockResolvedValueOnce(collaboraUrl);
 				authorizationClientAdapter.createToken.mockResolvedValueOnce(token);
@@ -133,7 +133,7 @@ describe('Wopi Controller (API)', () => {
 				const token = accessTokenResponseTestFactory().build();
 				const collaboraUrl = 'http://collabora.url';
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				collaboraService.discoverUrl.mockResolvedValueOnce(collaboraUrl);
 				authorizationClientAdapter.createToken.mockResolvedValueOnce(token);
@@ -169,7 +169,7 @@ describe('Wopi Controller (API)', () => {
 				const token = accessTokenResponseTestFactory().build();
 				const collaboraUrl = 'http://collabora.url';
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				collaboraService.discoverUrl.mockResolvedValueOnce(collaboraUrl);
 				authorizationClientAdapter.createToken.mockResolvedValueOnce(token);
@@ -199,7 +199,7 @@ describe('Wopi Controller (API)', () => {
 				const token = accessTokenResponseTestFactory().build();
 				const collaboraUrl = 'http://collabora.url';
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				collaboraService.discoverUrl.mockResolvedValueOnce(collaboraUrl);
 				authorizationClientAdapter.createToken.mockResolvedValueOnce(token);
@@ -230,7 +230,7 @@ describe('Wopi Controller (API)', () => {
 				const token = accessTokenResponseTestFactory().build();
 				const collaboraUrl = 'http://collabora.url';
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				collaboraService.discoverUrl.mockResolvedValueOnce(collaboraUrl);
 				authorizationClientAdapter.createToken.mockResolvedValueOnce(token);
@@ -288,7 +288,7 @@ describe('Wopi Controller (API)', () => {
 				const collaboraUrl = 'http://collabora.url';
 				const forbiddenException = new ForbiddenException('User is not authorized');
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				collaboraService.discoverUrl.mockResolvedValueOnce(collaboraUrl);
 				authorizationClientAdapter.createToken.mockRejectedValueOnce(forbiddenException);
@@ -315,7 +315,7 @@ describe('Wopi Controller (API)', () => {
 				const collaboraException = new Error('Collabora service error');
 				const token = accessTokenResponseTestFactory().build();
 
-				em.persistAndFlush(fileRecord);
+				em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.createToken.mockResolvedValueOnce(token);
 				collaboraService.discoverUrl.mockRejectedValueOnce(collaboraException);
@@ -416,7 +416,7 @@ describe('Wopi Controller (API)', () => {
 				const wopiPayload = wopiPayloadTestFactory().withFileRecordId(fileRecord.id).withCanWrite(true).build();
 				const accessTokenPayloadResponse = accessTokenPayloadResponseTestFactory().withPayload(wopiPayload).build();
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockResolvedValueOnce(accessTokenPayloadResponse);
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
@@ -460,7 +460,7 @@ describe('Wopi Controller (API)', () => {
 				const wopiPayload = wopiPayloadTestFactory().withFileRecordId(fileRecord.id).withCanWrite(true).build();
 				const accessTokenPayloadResponse = accessTokenPayloadResponseTestFactory().withPayload(wopiPayload).build();
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockResolvedValueOnce(accessTokenPayloadResponse);
 
@@ -488,7 +488,7 @@ describe('Wopi Controller (API)', () => {
 				const wopiPayload = wopiPayloadTestFactory().withFileRecordId(fileRecord.id).withCanWrite(true).build();
 				const accessTokenPayloadResponse = accessTokenPayloadResponseTestFactory().withPayload(wopiPayload).build();
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockResolvedValueOnce(accessTokenPayloadResponse);
 
@@ -517,7 +517,7 @@ describe('Wopi Controller (API)', () => {
 				const wopiPayload = wopiPayloadTestFactory().withFileRecordId(fileRecord.id).withCanWrite(true).build();
 				const accessTokenPayloadResponse = accessTokenPayloadResponseTestFactory().withPayload(wopiPayload).build();
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockResolvedValueOnce(accessTokenPayloadResponse);
 
@@ -565,7 +565,7 @@ describe('Wopi Controller (API)', () => {
 				const query = wopiAccessTokenParamsTestFactory().build();
 				const error = new ForbiddenException('Token resolution error');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockRejectedValueOnce(error);
 
@@ -591,7 +591,7 @@ describe('Wopi Controller (API)', () => {
 				const query = wopiAccessTokenParamsTestFactory().build();
 				const error = new InternalServerErrorException('Token resolution error');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockRejectedValueOnce(error);
 
@@ -701,7 +701,7 @@ describe('Wopi Controller (API)', () => {
 				const fileResponse = GetFileResponseTestFactory.build({ contentForReadable });
 				storageClient.get.mockResolvedValueOnce(fileResponse);
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -736,7 +736,7 @@ describe('Wopi Controller (API)', () => {
 				const fileResponse = GetFileResponseTestFactory.build({ contentForReadable });
 				storageClient.get.mockResolvedValueOnce(fileResponse);
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -768,7 +768,7 @@ describe('Wopi Controller (API)', () => {
 				const fileResponse = GetFileResponseTestFactory.build({ contentForReadable });
 				storageClient.get.mockResolvedValueOnce(fileResponse);
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -801,7 +801,7 @@ describe('Wopi Controller (API)', () => {
 				const fileResponse = GetFileResponseTestFactory.build({ contentForReadable });
 				storageClient.get.mockResolvedValueOnce(fileResponse);
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -855,7 +855,7 @@ describe('Wopi Controller (API)', () => {
 				const fileResponse = GetFileResponseTestFactory.build({ contentForReadable });
 				storageClient.get.mockResolvedValueOnce(fileResponse);
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -916,7 +916,7 @@ describe('Wopi Controller (API)', () => {
 				const error = new Error('Storage client error');
 				storageClient.get.mockRejectedValueOnce(error);
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -991,7 +991,7 @@ describe('Wopi Controller (API)', () => {
 				const wopiPayload = wopiPayloadTestFactory().withFileRecordId(fileRecord.id).withCanWrite(true).build();
 				const accessTokenPayloadResponse = accessTokenPayloadResponseTestFactory().withPayload(wopiPayload).build();
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				authorizationClientAdapter.resolveToken.mockResolvedValueOnce(accessTokenPayloadResponse);
 				jest
@@ -1033,7 +1033,7 @@ describe('Wopi Controller (API)', () => {
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('text/plain');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -1064,7 +1064,7 @@ describe('Wopi Controller (API)', () => {
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('text/plain');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = false;
 
@@ -1095,7 +1095,7 @@ describe('Wopi Controller (API)', () => {
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('text/plain');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -1131,7 +1131,7 @@ describe('Wopi Controller (API)', () => {
 					.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream')
 					.mockResolvedValue('application/vnd.oasis.opendocument.text');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 				filesStorageConfig.filesStorageMaxFileSize = 0; // Set a small max file size for testing
@@ -1162,7 +1162,7 @@ describe('Wopi Controller (API)', () => {
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('text/plain');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -1225,7 +1225,7 @@ describe('Wopi Controller (API)', () => {
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('text/plain');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				wopiConfig.featureColumnBoardCollaboraEnabled = true;
 
@@ -1305,7 +1305,7 @@ describe('Wopi Controller (API)', () => {
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('text/plain');
 
-				await em.persistAndFlush(fileRecord);
+				await em.persist(fileRecord).flush();
 
 				const filePath = path.join(__dirname, 'mocked-file.txt');
 				mock({

@@ -293,7 +293,7 @@ describe(`${baseRouteName} (api)`, () => {
 					parentType: FileRecordParentType.School,
 				});
 
-				await em.persistAndFlush(otherFileRecords);
+				await em.persist(otherFileRecords).flush();
 				em.clear();
 
 				await loggedInClient.delete(`/delete/${fileRecordId}`);

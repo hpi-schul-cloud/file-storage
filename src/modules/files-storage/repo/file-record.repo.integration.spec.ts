@@ -39,7 +39,7 @@ describe('FileRecordRepo', () => {
 		it('should find an entity by its id and deletedSince is NOT defined', async () => {
 			const fileRecord = fileRecordEntityFactory.build();
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			const result = await repo.findOneById(fileRecord.id);
@@ -52,7 +52,7 @@ describe('FileRecordRepo', () => {
 			it('should map to storageType TEMP', async () => {
 				const entity = fileRecordEntityFactory.build({ storageType: StorageType.TEMP });
 
-				await em.persistAndFlush(entity);
+				await em.persist(entity).flush();
 				em.clear();
 
 				const result = await repo.findOneById(entity.id);
@@ -68,7 +68,7 @@ describe('FileRecordRepo', () => {
 			const fileRecord2 = fileRecordEntityFactory.build();
 			const fileRecord3 = fileRecordEntityFactory.build();
 
-			await em.persistAndFlush([fileRecord1, fileRecord2, fileRecord3]);
+			await em.persist([fileRecord1, fileRecord2, fileRecord3]).flush();
 			em.clear();
 
 			const [result, total] = await repo.findMultipleById([fileRecord1.id, fileRecord2.id]);
@@ -86,7 +86,7 @@ describe('FileRecordRepo', () => {
 			const fileRecord2 = fileRecordEntityFactory.build();
 			const fileRecord3 = fileRecordEntityFactory.build({ deletedSince: new Date() });
 
-			await em.persistAndFlush([fileRecord1, fileRecord2, fileRecord3]);
+			await em.persist([fileRecord1, fileRecord2, fileRecord3]).flush();
 			em.clear();
 
 			const [result, total] = await repo.findMultipleById([fileRecord1.id, fileRecord2.id, fileRecord3.id]);
@@ -146,7 +146,7 @@ describe('FileRecordRepo', () => {
 		it('should find an entity by its id and deletedSince is defined', async () => {
 			const fileRecord = fileRecordEntityFactory.withDeletedSince().build();
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			const result = await repo.findOneByIdMarkedForDelete(fileRecord.id);
@@ -164,7 +164,7 @@ describe('FileRecordRepo', () => {
 		it('should ingnore if deletedSince is undefined', async () => {
 			const fileRecord = fileRecordEntityFactory.build();
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			const exec = () => repo.findOneByIdMarkedForDelete(fileRecord.id);
@@ -177,7 +177,7 @@ describe('FileRecordRepo', () => {
 		it('should update the updatedAt property', async () => {
 			const entity = fileRecordEntityFactory.build();
 
-			await em.persistAndFlush(entity);
+			await em.persist(entity).flush();
 			const origUpdatedAt = entity.updatedAt;
 
 			await new Promise((resolve) => {
@@ -223,7 +223,7 @@ describe('FileRecordRepo', () => {
 		it('should remove a single FileRecord', async () => {
 			const entity = fileRecordEntityFactory.build();
 
-			await em.persistAndFlush(entity);
+			await em.persist(entity).flush();
 
 			const fileRecord = FileRecordEntityMapper.mapEntityToDo(entity);
 
@@ -235,7 +235,7 @@ describe('FileRecordRepo', () => {
 		it('should remove multiple FileRecords', async () => {
 			const entities = fileRecordEntityFactory.buildList(2, {});
 
-			await em.persistAndFlush(entities);
+			await em.persist(entities).flush();
 
 			const fileRecords = entities.map((entity) => FileRecordEntityMapper.mapEntityToDo(entity));
 
@@ -270,7 +270,7 @@ describe('FileRecordRepo', () => {
 
 		it('should work with pagination limit', async () => {
 			const { fileRecords1, parentId1 } = setup();
-			await em.persistAndFlush([...fileRecords1]);
+			await em.persist([...fileRecords1]).flush();
 			em.clear();
 
 			const pagination = { limit: 1 };
@@ -282,7 +282,7 @@ describe('FileRecordRepo', () => {
 
 		it('should work with pagination skip', async () => {
 			const { fileRecords1, parentId1 } = setup();
-			await em.persistAndFlush([...fileRecords1]);
+			await em.persist([...fileRecords1]).flush();
 			em.clear();
 
 			const pagination = { skip: 1 };
@@ -295,7 +295,7 @@ describe('FileRecordRepo', () => {
 		it('should only find searched parent', async () => {
 			const { fileRecords1, fileRecords2, parentId1 } = setup();
 
-			await em.persistAndFlush([...fileRecords1, ...fileRecords2]);
+			await em.persist([...fileRecords1, ...fileRecords2]).flush();
 			em.clear();
 
 			const [results, count] = await repo.findByParentId(parentId1);
@@ -314,7 +314,7 @@ describe('FileRecordRepo', () => {
 		it('should ignore deletedSince', async () => {
 			const { fileRecords1, markedForDeleteFileRecords, parentId1 } = setup();
 
-			await em.persistAndFlush([...fileRecords1, ...markedForDeleteFileRecords]);
+			await em.persist([...fileRecords1, ...markedForDeleteFileRecords]).flush();
 			em.clear();
 
 			const [results, count] = await repo.findByParentId(parentId1);
@@ -333,7 +333,7 @@ describe('FileRecordRepo', () => {
 				storageType: StorageType.TEMP,
 			});
 
-			await em.persistAndFlush([...fileRecords1, ...tempFileRecords]);
+			await em.persist([...fileRecords1, ...tempFileRecords]).flush();
 			em.clear();
 
 			const [results, count] = await repo.findByParentId(parentId1);
@@ -369,7 +369,7 @@ describe('FileRecordRepo', () => {
 
 		it('should work with pagination limit', async () => {
 			const { fileRecords1, parentId1 } = setup();
-			await em.persistAndFlush([...fileRecords1]);
+			await em.persist([...fileRecords1]).flush();
 			em.clear();
 
 			const pagination = { limit: 1 };
@@ -381,7 +381,7 @@ describe('FileRecordRepo', () => {
 
 		it('should work with pagination skip', async () => {
 			const { fileRecords1, parentId1 } = setup();
-			await em.persistAndFlush([...fileRecords1]);
+			await em.persist([...fileRecords1]).flush();
 			em.clear();
 
 			const pagination = { skip: 1 };
@@ -394,7 +394,7 @@ describe('FileRecordRepo', () => {
 		it('should only find searched parent', async () => {
 			const { fileRecords1, fileRecords2, parentId1 } = setup();
 
-			await em.persistAndFlush([...fileRecords1, ...fileRecords2]);
+			await em.persist([...fileRecords1, ...fileRecords2]).flush();
 			em.clear();
 
 			const [results, count] = await repo.findMarkedForDeleteByParentId(parentId1);
@@ -413,7 +413,7 @@ describe('FileRecordRepo', () => {
 		it('should ignore deletedSince', async () => {
 			const { fileRecords1, notMarkedForDeleteFileRecords, parentId1 } = setup();
 
-			await em.persistAndFlush([...fileRecords1, ...notMarkedForDeleteFileRecords]);
+			await em.persist([...fileRecords1, ...notMarkedForDeleteFileRecords]).flush();
 			em.clear();
 
 			const [results, count] = await repo.findMarkedForDeleteByParentId(parentId1);
@@ -442,7 +442,7 @@ describe('FileRecordRepo', () => {
 					storageLocationId: storageLocationId1,
 				});
 
-				await em.persistAndFlush([...fileRecords1, ...fileRecords2, ...markedForDeleteFileRecords]);
+				await em.persist([...fileRecords1, ...fileRecords2, ...markedForDeleteFileRecords]).flush();
 				em.clear();
 
 				return { fileRecords1, fileRecords2, storageLocationId1 };
@@ -498,7 +498,7 @@ describe('FileRecordRepo', () => {
 		it('should find an entity by its requestToken', async () => {
 			const token = fileRecord.securityCheck.requestToken ?? '';
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			const result = await repo.findBySecurityCheckRequestToken(token);
@@ -510,7 +510,7 @@ describe('FileRecordRepo', () => {
 		it('should throw error by wrong requestToken', async () => {
 			const token = 'wrong-token';
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			await expect(repo.findBySecurityCheckRequestToken(token)).rejects.toThrow();
@@ -534,7 +534,7 @@ describe('FileRecordRepo', () => {
 		it('should only find searched creator', async () => {
 			const { fileRecords1, fileRecords2, creator1 } = setup();
 
-			await em.persistAndFlush([...fileRecords1, ...fileRecords2]);
+			await em.persist([...fileRecords1, ...fileRecords2]).flush();
 			em.clear();
 
 			const [results, count] = await repo.findByCreatorId(creator1);
@@ -566,7 +566,7 @@ describe('FileRecordRepo', () => {
 		it('should return correct statistics for a parent', async () => {
 			const { fileRecords, parentId } = setup();
 
-			await em.persistAndFlush(fileRecords);
+			await em.persist(fileRecords).flush();
 			em.clear();
 
 			const statistic = await repo.getStatisticByParentId(parentId);
@@ -593,7 +593,7 @@ describe('FileRecordRepo', () => {
 				storageType: StorageType.TEMP,
 			});
 
-			await em.persistAndFlush([...fileRecords, ...tempFileRecords]);
+			await em.persist([...fileRecords, ...tempFileRecords]).flush();
 			em.clear();
 
 			const statistic = await repo.getStatisticByParentId(parentId);

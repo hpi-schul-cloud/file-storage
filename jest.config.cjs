@@ -1,27 +1,7 @@
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = {
-	extensionsToTreatAsEsm: ['.ts'],
-	// Only transpile the `sanitize-html` dependency subtree, which pulls in pure ESM `.js`
-	// packages (htmlparser2, entities, dom-serializer, domhandler). Everything else in
-	// node_modules stays untouched so CJS singletons (e.g. reflect-metadata / class-transformer
-	// decorator metadata) are not re-compiled and corrupted.
-	transformIgnorePatterns: [
-		'node_modules/(?!(sanitize-html|htmlparser2|entities|dom-serializer|domhandler|domutils|domelementtype|promise-breaker)/)',
-	],
 	transform: {
-		'^.+\\.tsx?$': [
-			'ts-jest',
-		],
-		// Transpile the whitelisted ESM `.js`/`.mjs` dependencies to CommonJS.
-		'^.+\\.m?jsx?$': [
-			'ts-jest',
-			{
-				isolatedModules: true,
-				tsconfig: {
-					allowJs: true,
-				},
-			},
-		],
+		'^.+\\.ts$': ['ts-jest', { tsconfig: '<rootDir>/../tsconfig.spec.json' }],
 	},
 	moduleFileExtensions: ['js', 'mjs', 'json', 'ts'],
 	rootDir: 'src',

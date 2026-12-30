@@ -131,7 +131,7 @@ describe(`${baseRouteName} (api)`, () => {
 					storageLocationId: storageLocationId1,
 				});
 
-				await em.persistAndFlush([...fileRecords1, ...fileRecords2, ...markedForDeleteFileRecords]);
+				await em.persist([...fileRecords1, ...fileRecords2, ...markedForDeleteFileRecords]).flush();
 				em.clear();
 
 				jest.spyOn(DetectMimeTypeUtils, 'detectMimeTypeByStream').mockResolvedValue('application/octet-stream');

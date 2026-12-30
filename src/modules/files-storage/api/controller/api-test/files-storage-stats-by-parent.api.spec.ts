@@ -107,7 +107,7 @@ describe(`${baseRouteName} (api)`, () => {
 			const fileRecord2 = fileRecordEntityFactory.setSize(200).build(fileRecordParams);
 			const fileRecords = [fileRecord1, fileRecord2];
 
-			await em.persistAndFlush(fileRecords);
+			await em.persist(fileRecords).flush();
 			em.clear();
 
 			return { loggedInClient, validId, fileRecords };

@@ -58,7 +58,7 @@ describe(`${baseRouteName} (api)`, () => {
 		});
 		fileRecords.push(fileRecord);
 
-		await em.persistAndFlush(fileRecords);
+		await em.persist(fileRecords).flush();
 		em.clear();
 
 		return { userId, fileRecord, fileRecords, loggedInClient };
