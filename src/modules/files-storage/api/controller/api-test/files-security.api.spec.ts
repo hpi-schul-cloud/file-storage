@@ -57,7 +57,7 @@ describe(`${baseRouteName} (api)`, () => {
 				parentId: validId,
 				parentType: FileRecordParentType.School,
 			});
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			const response = await testApiClient.put(`/update-status/wrong-token`, scanResult);
@@ -76,7 +76,7 @@ describe(`${baseRouteName} (api)`, () => {
 			});
 			const token = fileRecord.securityCheck.requestToken ?? '';
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			const response = await testApiClient.put(`/update-status/${token}`, scanResult);

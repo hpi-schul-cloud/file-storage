@@ -185,7 +185,7 @@ describe(`${baseRouteName} (api)`, () => {
 				parentType: FileRecordParentType.School,
 			});
 
-			await em.persistAndFlush(fileRecords);
+			await em.persist(fileRecords).flush();
 			em.clear();
 
 			const result = await loggedInClient.get(`/school/${validId}/schools/${validId}`);
@@ -227,7 +227,7 @@ describe(`${baseRouteName} (api)`, () => {
 			});
 			const expectedIds = fileRecords.map((record) => record.id);
 
-			await em.persistAndFlush([...otherFileRecords, ...fileRecords]);
+			await em.persist([...otherFileRecords, ...fileRecords]).flush();
 			em.clear();
 
 			const result = await loggedInClient.get(`/school/${validId}/schools/${validId}`);

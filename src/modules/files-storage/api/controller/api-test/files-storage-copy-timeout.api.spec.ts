@@ -80,7 +80,7 @@ describe('files-storage controller (API) - Copy Timeout Tests', () => {
 				storageLocation: StorageLocation.SCHOOL,
 			});
 
-			await em.persistAndFlush(sourceFileRecords);
+			await em.persist(sourceFileRecords).flush();
 			em.clear();
 
 			const copyFilesParams = {
@@ -108,7 +108,7 @@ describe('files-storage controller (API) - Copy Timeout Tests', () => {
 					storageLocation: StorageLocation.SCHOOL,
 				});
 
-				await em.persistAndFlush(largeSourceFileRecords);
+				await em.persist(largeSourceFileRecords).flush();
 				em.clear();
 
 				const response = await loggedInClient.post(`/copy/school/${validId}/schools/${validId}`, copyFilesParams);

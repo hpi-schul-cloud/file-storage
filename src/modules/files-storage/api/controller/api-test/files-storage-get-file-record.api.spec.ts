@@ -77,7 +77,7 @@ describe(`${baseRouteName}/:fileRecordId (api)`, () => {
 
 			const fileRecord = fileRecordEntityFactory.build();
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			return { loggedInClient, fileRecord };
@@ -169,7 +169,7 @@ describe(`${baseRouteName}/:fileRecordId (api)`, () => {
 				name: 'test-image.jpg',
 			});
 
-			await em.persistAndFlush(imageFileRecord);
+			await em.persist(imageFileRecord).flush();
 			em.clear();
 
 			const result = await loggedInClient.get(`/${imageFileRecord.id}`);
@@ -187,7 +187,7 @@ describe(`${baseRouteName}/:fileRecordId (api)`, () => {
 				parentType: FileRecordParentType.User,
 			});
 
-			await em.persistAndFlush(userFileRecord);
+			await em.persist(userFileRecord).flush();
 			em.clear();
 
 			const result = await loggedInClient.get(`/${userFileRecord.id}`);
@@ -211,7 +211,7 @@ describe(`${baseRouteName}/:fileRecordId (api)`, () => {
 				creatorId: currentUser.userId,
 			});
 
-			await em.persistAndFlush(fileRecord);
+			await em.persist(fileRecord).flush();
 			em.clear();
 
 			authorizationClient.checkPermissionsByReference.mockRejectedValueOnce(new ForbiddenException());
