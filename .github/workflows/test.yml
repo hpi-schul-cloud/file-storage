@@ -79,6 +79,8 @@ jobs:
         run: npm ci --ignore-scripts --prefer-offline --no-audit
       - name: lint
         run: npm run lint
+      - name: typecheck
+        run: npm run typecheck
   circular_dependency_check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
